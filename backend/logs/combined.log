@@ -1,0 +1,113 @@
+{"level":"info","message":"Starting server without MongoDB (demo mode)","service":"farmledger-backend","timestamp":"2026-02-04T14:07:34.806Z"}
+{"level":"warn","message":"Contract addresses not found in environment variables","service":"farmledger-backend","timestamp":"2026-02-04T14:07:34.820Z"}
+{"level":"info","message":"Server running on port 5000","service":"farmledger-backend","timestamp":"2026-02-04T14:07:34.839Z"}
+{"level":"info","message":"Environment: development","service":"farmledger-backend","timestamp":"2026-02-04T14:07:34.844Z"}
+{"level":"info","message":"Starting server without MongoDB (demo mode)","service":"farmledger-backend","timestamp":"2026-02-04T14:11:37.859Z"}
+{"level":"warn","message":"Contract addresses not found in environment variables","service":"farmledger-backend","timestamp":"2026-02-04T14:11:37.869Z"}
+{"level":"info","message":"Server running on port 5000","service":"farmledger-backend","timestamp":"2026-02-04T14:11:37.878Z"}
+{"level":"info","message":"Environment: development","service":"farmledger-backend","timestamp":"2026-02-04T14:11:37.879Z"}
+{"level":"info","message":"Starting server without MongoDB (demo mode)","service":"farmledger-backend","timestamp":"2026-02-04T14:15:44.781Z"}
+{"level":"warn","message":"Contract addresses not found in environment variables","service":"farmledger-backend","timestamp":"2026-02-04T14:15:44.796Z"}
+{"level":"info","message":"Server running on port 5000","service":"farmledger-backend","timestamp":"2026-02-04T14:15:44.810Z"}
+{"level":"info","message":"Environment: development","service":"farmledger-backend","timestamp":"2026-02-04T14:15:44.811Z"}
+{"level":"info","message":"Starting server without MongoDB (demo mode)","service":"farmledger-backend","timestamp":"2026-02-04T14:22:56.984Z"}
+{"level":"warn","message":"Contract addresses not found in environment variables","service":"farmledger-backend","timestamp":"2026-02-04T14:22:56.998Z"}
+{"level":"info","message":"Server running on port 5000","service":"farmledger-backend","timestamp":"2026-02-04T14:22:57.025Z"}
+{"level":"info","message":"Environment: development","service":"farmledger-backend","timestamp":"2026-02-04T14:22:57.027Z"}
+{"level":"info","message":"Starting server without MongoDB (demo mode)","service":"farmledger-backend","timestamp":"2026-02-04T14:23:11.456Z"}
+{"level":"warn","message":"Contract addresses not found in environment variables","service":"farmledger-backend","timestamp":"2026-02-04T14:23:11.468Z"}
+{"level":"info","message":"Server running on port 5000","service":"farmledger-backend","timestamp":"2026-02-04T14:23:11.482Z"}
+{"level":"info","message":"Environment: development","service":"farmledger-backend","timestamp":"2026-02-04T14:23:11.483Z"}
+{"level":"info","message":"Starting server without MongoDB (demo mode)","service":"farmledger-backend","timestamp":"2026-02-04T14:23:19.256Z"}
+{"level":"warn","message":"Contract addresses not found in environment variables","service":"farmledger-backend","timestamp":"2026-02-04T14:23:19.271Z"}
+{"level":"info","message":"Server running on port 5000","service":"farmledger-backend","timestamp":"2026-02-04T14:23:19.284Z"}
+{"level":"info","message":"Environment: development","service":"farmledger-backend","timestamp":"2026-02-04T14:23:19.284Z"}
+{"level":"info","message":"Starting server without MongoDB (demo mode)","service":"farmledger-backend","timestamp":"2026-02-04T14:26:08.893Z"}
+{"level":"warn","message":"Contract addresses not found in environment variables","service":"farmledger-backend","timestamp":"2026-02-04T14:26:08.900Z"}
+{"level":"info","message":"Server running on port 5000","service":"farmledger-backend","timestamp":"2026-02-04T14:26:08.911Z"}
+{"level":"info","message":"Environment: development","service":"farmledger-backend","timestamp":"2026-02-04T14:26:08.912Z"}
+{"level":"info","message":"Starting server without MongoDB (demo mode)","service":"farmledger-backend","timestamp":"2026-02-04T14:27:07.913Z"}
+{"level":"warn","message":"Contract addresses not found in environment variables","service":"farmledger-backend","timestamp":"2026-02-04T14:27:07.923Z"}
+{"level":"info","message":"Server running on port 5000","service":"farmledger-backend","timestamp":"2026-02-04T14:27:07.935Z"}
+{"level":"info","message":"Environment: development","service":"farmledger-backend","timestamp":"2026-02-04T14:27:07.935Z"}
+{"level":"info","message":"Starting server without MongoDB (demo mode)","service":"farmledger-backend","timestamp":"2026-02-04T14:27:15.274Z"}
+{"level":"warn","message":"Contract addresses not found in environment variables","service":"farmledger-backend","timestamp":"2026-02-04T14:27:15.284Z"}
+{"level":"info","message":"Server running on port 5000","service":"farmledger-backend","timestamp":"2026-02-04T14:27:15.292Z"}
+{"level":"info","message":"Environment: development","service":"farmledger-backend","timestamp":"2026-02-04T14:27:15.293Z"}
+{"level":"info","message":"Starting server without MongoDB (demo mode)","service":"farmledger-backend","timestamp":"2026-02-04T14:27:27.763Z"}
+{"level":"warn","message":"Contract addresses not found in environment variables","service":"farmledger-backend","timestamp":"2026-02-04T14:27:27.779Z"}
+{"level":"info","message":"Server running on port 5000","service":"farmledger-backend","timestamp":"2026-02-04T14:27:27.795Z"}
+{"level":"info","message":"Environment: development","service":"farmledger-backend","timestamp":"2026-02-04T14:27:27.798Z"}
+{"level":"info","message":"Starting server without MongoDB (demo mode)","service":"farmledger-backend","timestamp":"2026-02-04T14:31:09.583Z"}
+{"level":"warn","message":"Contract addresses not found in environment variables","service":"farmledger-backend","timestamp":"2026-02-04T14:31:09.595Z"}
+{"level":"info","message":"Server running on port 5000","service":"farmledger-backend","timestamp":"2026-02-04T14:31:09.607Z"}
+{"level":"info","message":"Environment: development","service":"farmledger-backend","timestamp":"2026-02-04T14:31:09.609Z"}
+{"level":"info","message":"Starting server without MongoDB (demo mode)","service":"farmledger-backend","timestamp":"2026-02-04T14:42:18.133Z"}
+{"level":"warn","message":"Contract addresses not found in environment variables","service":"farmledger-backend","timestamp":"2026-02-04T14:42:18.161Z"}
+{"level":"info","message":"Server running on port 5000","service":"farmledger-backend","timestamp":"2026-02-04T14:42:18.178Z"}
+{"level":"info","message":"Environment: development","service":"farmledger-backend","timestamp":"2026-02-04T14:42:18.180Z"}
+{"level":"info","message":"Starting server without MongoDB (demo mode)","service":"farmledger-backend","timestamp":"2026-02-04T14:44:04.121Z"}
+{"level":"warn","message":"Contract addresses not found in environment variables","service":"farmledger-backend","timestamp":"2026-02-04T14:44:04.132Z"}
+{"level":"info","message":"Server running on port 5000","service":"farmledger-backend","timestamp":"2026-02-04T14:44:04.144Z"}
+{"level":"info","message":"Environment: development","service":"farmledger-backend","timestamp":"2026-02-04T14:44:04.145Z"}
+{"level":"info","message":"Starting server without MongoDB (demo mode)","service":"farmledger-backend","timestamp":"2026-02-04T14:59:57.892Z"}
+{"level":"warn","message":"Contract addresses not found in environment variables","service":"farmledger-backend","timestamp":"2026-02-04T14:59:57.900Z"}
+{"level":"info","message":"Server running on port 5000","service":"farmledger-backend","timestamp":"2026-02-04T14:59:57.907Z"}
+{"level":"info","message":"Environment: development","service":"farmledger-backend","timestamp":"2026-02-04T14:59:57.908Z"}
+{"level":"info","message":"Starting server without MongoDB (demo mode)","service":"farmledger-backend","timestamp":"2026-02-04T15:58:36.622Z"}
+{"level":"warn","message":"Contract addresses not found in environment variables","service":"farmledger-backend","timestamp":"2026-02-04T15:58:36.634Z"}
+{"level":"info","message":"Server running on port 5000","service":"farmledger-backend","timestamp":"2026-02-04T15:58:36.649Z"}
+{"level":"info","message":"Environment: development","service":"farmledger-backend","timestamp":"2026-02-04T15:58:36.650Z"}
+{"level":"info","message":"Starting server without MongoDB (demo mode)","service":"farmledger-backend","timestamp":"2026-02-04T16:00:57.638Z"}
+{"level":"warn","message":"Contract addresses not found in environment variables","service":"farmledger-backend","timestamp":"2026-02-04T16:00:57.650Z"}
+{"level":"info","message":"Server running on port 5000","service":"farmledger-backend","timestamp":"2026-02-04T16:00:57.665Z"}
+{"level":"info","message":"Environment: development","service":"farmledger-backend","timestamp":"2026-02-04T16:00:57.666Z"}
+{"level":"info","message":"Starting server without MongoDB (demo mode)","service":"farmledger-backend","timestamp":"2026-02-04T16:39:16.048Z"}
+{"level":"error","message":"Blockchain initialization error: FarmLedger is not defined","service":"farmledger-backend","stack":"ReferenceError: FarmLedger is not defined\n    at initializeBlockchain (/home/mazimba/CascadeProjects/farmledger/backend/server.js:106:9)\n    at Object.<anonymous> (/home/mazimba/CascadeProjects/farmledger/backend/server.js:126:1)\n    at Module._compile (node:internal/modules/cjs/loader:1706:14)\n    at Module._extensions..js (node:internal/modules/cjs/loader:1839:10)\n    at Module.load (node:internal/modules/cjs/loader:1441:32)\n    at Module._load (node:internal/modules/cjs/loader:1263:12)\n    at TracingChannel.traceSync (node:diagnostics_channel:328:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:237:24)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:36:49","timestamp":"2026-02-04T16:39:16.067Z"}
+{"level":"info","message":"Server running on port 5000","service":"farmledger-backend","timestamp":"2026-02-04T16:39:16.088Z"}
+{"level":"info","message":"Environment: development","service":"farmledger-backend","timestamp":"2026-02-04T16:39:16.090Z"}
+{"level":"info","message":"Starting server without MongoDB (demo mode)","service":"farmledger-backend","timestamp":"2026-02-04T17:29:53.682Z"}
+{"level":"error","message":"Blockchain initialization error: FarmLedger is not defined","service":"farmledger-backend","stack":"ReferenceError: FarmLedger is not defined\n    at initializeBlockchain (/home/mazimba/CascadeProjects/farmledger/backend/server.js:106:9)\n    at Object.<anonymous> (/home/mazimba/CascadeProjects/farmledger/backend/server.js:126:1)\n    at Module._compile (node:internal/modules/cjs/loader:1706:14)\n    at Module._extensions..js (node:internal/modules/cjs/loader:1839:10)\n    at Module.load (node:internal/modules/cjs/loader:1441:32)\n    at Module._load (node:internal/modules/cjs/loader:1263:12)\n    at TracingChannel.traceSync (node:diagnostics_channel:328:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:237:24)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:36:49","timestamp":"2026-02-04T17:29:53.703Z"}
+{"level":"info","message":"Server running on port 5000","service":"farmledger-backend","timestamp":"2026-02-04T17:29:53.723Z"}
+{"level":"info","message":"Environment: development","service":"farmledger-backend","timestamp":"2026-02-04T17:29:53.725Z"}
+{"level":"info","message":"Starting server without MongoDB (demo mode)","service":"farmledger-backend","timestamp":"2026-02-07T14:03:28.954Z"}
+{"level":"error","message":"Blockchain initialization error: ethers.JsonRpcProvider is not a constructor","service":"farmledger-backend","stack":"TypeError: ethers.JsonRpcProvider is not a constructor\n    at initializeBlockchain (/home/cy1nd1c4t3/Documents/PROJECT/blockchain/farmledger/backend/server.js:97:16)\n    at Object.<anonymous> (/home/cy1nd1c4t3/Documents/PROJECT/blockchain/farmledger/backend/server.js:126:1)\n    at Module._compile (node:internal/modules/cjs/loader:1706:14)\n    at Module._extensions..js (node:internal/modules/cjs/loader:1839:10)\n    at Module.load (node:internal/modules/cjs/loader:1441:32)\n    at Module._load (node:internal/modules/cjs/loader:1263:12)\n    at TracingChannel.traceSync (node:diagnostics_channel:328:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:237:24)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:36:49","timestamp":"2026-02-07T14:03:28.957Z"}
+{"level":"info","message":"Server running on port 5000","service":"farmledger-backend","timestamp":"2026-02-07T14:03:28.960Z"}
+{"level":"info","message":"Environment: development","service":"farmledger-backend","timestamp":"2026-02-07T14:03:28.961Z"}
+{"level":"info","message":"Starting server without MongoDB (demo mode)","service":"farmledger-backend","timestamp":"2026-02-07T14:03:48.162Z"}
+{"level":"error","message":"Blockchain initialization error: FarmLedger is not defined","service":"farmledger-backend","stack":"ReferenceError: FarmLedger is not defined\n    at initializeBlockchain (/home/cy1nd1c4t3/Documents/PROJECT/blockchain/farmledger/backend/server.js:106:9)\n    at Object.<anonymous> (/home/cy1nd1c4t3/Documents/PROJECT/blockchain/farmledger/backend/server.js:126:1)\n    at Module._compile (node:internal/modules/cjs/loader:1706:14)\n    at Module._extensions..js (node:internal/modules/cjs/loader:1839:10)\n    at Module.load (node:internal/modules/cjs/loader:1441:32)\n    at Module._load (node:internal/modules/cjs/loader:1263:12)\n    at TracingChannel.traceSync (node:diagnostics_channel:328:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:237:24)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:36:49","timestamp":"2026-02-07T14:03:48.169Z"}
+{"level":"info","message":"Server running on port 5000","service":"farmledger-backend","timestamp":"2026-02-07T14:03:48.175Z"}
+{"level":"info","message":"Environment: development","service":"farmledger-backend","timestamp":"2026-02-07T14:03:48.175Z"}
+{"level":"info","message":"Starting server without MongoDB (demo mode)","service":"farmledger-backend","timestamp":"2026-02-07T14:03:57.836Z"}
+{"level":"error","message":"Blockchain initialization error: FarmLedger is not defined","service":"farmledger-backend","stack":"ReferenceError: FarmLedger is not defined\n    at initializeBlockchain (/home/cy1nd1c4t3/Documents/PROJECT/blockchain/farmledger/backend/server.js:106:9)\n    at Object.<anonymous> (/home/cy1nd1c4t3/Documents/PROJECT/blockchain/farmledger/backend/server.js:126:1)\n    at Module._compile (node:internal/modules/cjs/loader:1706:14)\n    at Module._extensions..js (node:internal/modules/cjs/loader:1839:10)\n    at Module.load (node:internal/modules/cjs/loader:1441:32)\n    at Module._load (node:internal/modules/cjs/loader:1263:12)\n    at TracingChannel.traceSync (node:diagnostics_channel:328:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:237:24)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:36:49","timestamp":"2026-02-07T14:03:57.840Z"}
+{"level":"info","message":"Server running on port 5000","service":"farmledger-backend","timestamp":"2026-02-07T14:03:57.844Z"}
+{"level":"info","message":"Environment: development","service":"farmledger-backend","timestamp":"2026-02-07T14:03:57.845Z"}
+{"level":"info","message":"Starting server without MongoDB (demo mode)","service":"farmledger-backend","timestamp":"2026-02-07T14:05:00.613Z"}
+{"level":"info","message":"Blockchain provider initialized. Contracts pending deployment.","service":"farmledger-backend","timestamp":"2026-02-07T14:05:00.617Z"}
+{"level":"info","message":"Server running on port 5000","service":"farmledger-backend","timestamp":"2026-02-07T14:05:00.620Z"}
+{"level":"info","message":"Environment: development","service":"farmledger-backend","timestamp":"2026-02-07T14:05:00.620Z"}
+{"level":"info","message":"Starting server without MongoDB (demo mode)","service":"farmledger-backend","timestamp":"2026-02-07T14:05:02.313Z"}
+{"level":"info","message":"Blockchain provider initialized. Contracts pending deployment.","service":"farmledger-backend","timestamp":"2026-02-07T14:05:02.317Z"}
+{"level":"info","message":"Server running on port 5000","service":"farmledger-backend","timestamp":"2026-02-07T14:05:02.321Z"}
+{"level":"info","message":"Environment: development","service":"farmledger-backend","timestamp":"2026-02-07T14:05:02.322Z"}
+{"level":"info","message":"SIGTERM received, shutting down gracefully","service":"farmledger-backend","timestamp":"2026-02-07T14:05:24.160Z"}
+{"level":"info","message":"Starting server without MongoDB (demo mode)","service":"farmledger-backend","timestamp":"2026-02-07T14:06:05.143Z"}
+{"level":"info","message":"Blockchain provider initialized. Contracts pending deployment.","service":"farmledger-backend","timestamp":"2026-02-07T14:06:05.146Z"}
+{"level":"info","message":"Server running on port 5000","service":"farmledger-backend","timestamp":"2026-02-07T14:06:05.150Z"}
+{"level":"info","message":"Environment: development","service":"farmledger-backend","timestamp":"2026-02-07T14:06:05.150Z"}
+{"level":"info","message":"Starting server without MongoDB (demo mode)","service":"farmledger-backend","timestamp":"2026-02-07T14:11:57.912Z"}
+{"level":"info","message":"Blockchain provider initialized. Contracts pending deployment.","service":"farmledger-backend","timestamp":"2026-02-07T14:11:57.916Z"}
+{"level":"info","message":"Server running on port 5000","service":"farmledger-backend","timestamp":"2026-02-07T14:11:57.919Z"}
+{"level":"info","message":"Environment: development","service":"farmledger-backend","timestamp":"2026-02-07T14:11:57.919Z"}
+{"level":"info","message":"Starting server without MongoDB (demo mode)","service":"farmledger-backend","timestamp":"2026-02-07T14:25:14.871Z"}
+{"level":"info","message":"Blockchain provider initialized. Contracts pending deployment.","service":"farmledger-backend","timestamp":"2026-02-07T14:25:14.875Z"}
+{"level":"info","message":"Server running on port 5000","service":"farmledger-backend","timestamp":"2026-02-07T14:25:14.879Z"}
+{"level":"info","message":"Environment: development","service":"farmledger-backend","timestamp":"2026-02-07T14:25:14.880Z"}
+{"level":"info","message":"Starting server without MongoDB (demo mode)","service":"farmledger-backend","timestamp":"2026-02-07T16:40:48.743Z"}
+{"level":"info","message":"Blockchain provider initialized. Contracts pending deployment.","service":"farmledger-backend","timestamp":"2026-02-07T16:40:48.747Z"}
+{"level":"info","message":"Server running on port 5000","service":"farmledger-backend","timestamp":"2026-02-07T16:40:48.754Z"}
+{"level":"info","message":"Environment: development","service":"farmledger-backend","timestamp":"2026-02-07T16:40:48.755Z"}
+{"level":"info","message":"Starting server without MongoDB (demo mode)","service":"farmledger-backend","timestamp":"2026-02-08T09:59:29.621Z"}
+{"level":"info","message":"Blockchain provider initialized. Contracts pending deployment.","service":"farmledger-backend","timestamp":"2026-02-08T09:59:29.624Z"}
+{"level":"info","message":"Server running on port 5000","service":"farmledger-backend","timestamp":"2026-02-08T09:59:29.628Z"}
+{"level":"info","message":"Environment: development","service":"farmledger-backend","timestamp":"2026-02-08T09:59:29.628Z"}

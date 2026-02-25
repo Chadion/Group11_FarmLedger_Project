@@ -1,0 +1,494 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.19;
+
+import "@openzeppelin/contracts/access/Ownable.sol";
+import "@openzeppelin/contracts/security/ReentrancyGuard.sol";
+import "@openzeppelin/contracts/security/Pausable.sol";
+import "@openzeppelin/contracts/utils/Counters.sol";
+
+/**
+ * @title FarmLedger - Blockchain-Based Agricultural Quality Assessment and Pricing System
+ * @dev Smart contract for recording produce quality, pricing, and transactions on blockchain
+ * @notice Ensures transparent, secure, and verifiable agricultural produce quality assessment and pricing
+ */
+contract FarmLedger is Ownable, ReentrancyGuard, Pausable {
+    using Counters for Counters.Counter;
+
+    // Enums for produce categories and quality grades
+    enum ProduceCategory { GRAINS, VEGETABLES, FRUITS, LEGUMES, SPICES, OTHER }
+    enum QualityGrade { A, B, C, D, REJECTED }
+    enum UserRole { FARMER, INSPECTOR, BUYER, REGULATOR }
+
+    // Counters for unique IDs
+    Counters.Counter private _produceBatchIds;
+    Counters.Counter private _transactionIds;
+    Counters.Counter private _inspectionIds;
+
+    // Structs
+    struct Farmer {
+        address farmerAddress;
+        string name;
+        string location;
+        string contactInfo;
+        bool isVerified;
+        uint256 registrationDate;
+        uint256 reputationScore;
+    }
+
+    struct ProduceBatch {
+        uint256 batchId;
+        address farmerAddress;
+        ProduceCategory category;
+        string produceType;
+        uint256 quantity; // in kg
+        uint256 harvestDate;
+        string farmLocation;
+        QualityGrade grade;
+        uint256 moistureContent; // percentage
+        uint256 freshnessScore; // 1-100
+        bool isInspected;
+        address inspectedBy;
+        uint256 inspectionDate;
+        string ipfsHash; // for additional documents/images
+        bool isActive;
+    }
+
+    struct QualityInspection {
+        uint256 inspectionId;
+        uint256 batchId;
+        address inspectorAddress;
+        QualityGrade grade;
+        uint256 moistureContent;
+        uint256 freshnessScore;
+        string notes;
+        uint256 inspectionDate;
+        bool isValid;
+    }
+
+    struct MarketPrice {
+        ProduceCategory category;
+        string produceType;
+        QualityGrade grade;
+        uint256 pricePerKg; // in wei
+        uint256 lastUpdated;
+        address updatedBy;
+    }
+
+    struct Transaction {
+        uint256 transactionId;
+        uint256 batchId;
+        address seller;
+        address buyer;
+        uint256 quantity;
+        uint256 pricePerKg;
+        uint256 totalPrice;
+        uint256 transactionDate;
+        bool isCompleted;
+        string transactionHash;
+    }
+
+    // Mappings
+    mapping(address => Farmer) public farmers;
+    mapping(address => UserRole) public userRoles;
+    mapping(uint256 => ProduceBatch) public produceBatches;
+    mapping(uint256 => QualityInspection) public inspections;
+    mapping(ProduceCategory => mapping(string => mapping(QualityGrade => MarketPrice))) public marketPrices;
+    mapping(uint256 => Transaction) public transactions;
+    mapping(address => uint256[]) public farmerBatches;
+    mapping(address => uint256[]) public inspectorInspections;
+    mapping(address => uint256[]) public buyerTransactions;
+
+    // Arrays for listing
+    address[] public verifiedFarmers;
+    uint256[] public activeBatches;
+    ProduceCategory[] public allCategories;
+
+    // Events
+    event FarmerRegistered(address indexed farmerAddress, string name, string location);
+    event ProduceBatchCreated(uint256 indexed batchId, address indexed farmerAddress, string produceType, uint256 quantity);
+    event QualityInspectionCompleted(uint256 indexed inspectionId, uint256 indexed batchId, QualityGrade grade);
+    event MarketPriceUpdated(ProduceCategory category, string produceType, QualityGrade grade, uint256 pricePerKg);
+    event TransactionCompleted(uint256 indexed transactionId, uint256 indexed batchId, address indexed buyer, uint256 totalPrice);
+    event BatchStatusChanged(uint256 indexed batchId, bool isActive);
+
+    // Modifiers
+    modifier onlyFarmer() {
+        require(userRoles[msg.sender] == UserRole.FARMER, "Only farmers can perform this action");
+        _;
+    }
+
+    modifier onlyInspector() {
+        require(userRoles[msg.sender] == UserRole.INSPECTOR, "Only inspectors can perform this action");
+        _;
+    }
+
+    modifier onlyBuyer() {
+        require(userRoles[msg.sender] == UserRole.BUYER, "Only buyers can perform this action");
+        _;
+    }
+
+    modifier onlyRegulator() {
+        require(userRoles[msg.sender] == UserRole.REGULATOR, "Only regulators can perform this action");
+        _;
+    }
+
+    modifier verifiedFarmer(address _farmerAddress) {
+        require(farmers[_farmerAddress].isVerified, "Farmer is not verified");
+        _;
+    }
+
+    modifier batchExists(uint256 _batchId) {
+        require(_batchId > 0 && _batchId <= _produceBatchIds.current(), "Batch does not exist");
+        _;
+    }
+
+    modifier batchActive(uint256 _batchId) {
+        require(produceBatches[_batchId].isActive, "Batch is not active");
+        _;
+    }
+
+    constructor() {
+        // Initialize categories
+        allCategories = [
+            ProduceCategory.GRAINS,
+            ProduceCategory.VEGETABLES,
+            ProduceCategory.FRUITS,
+            ProduceCategory.LEGUMES,
+            ProduceCategory.SPICES,
+            ProduceCategory.OTHER
+        ];
+    }
+
+    /**
+     * @dev Register a new farmer
+     */
+    function registerFarmer(
+        string memory _name,
+        string memory _location,
+        string memory _contactInfo
+    ) external {
+        require(farmers[msg.sender].farmerAddress == address(0), "Farmer already registered");
+        require(bytes(_name).length > 0, "Name cannot be empty");
+        require(bytes(_location).length > 0, "Location cannot be empty");
+
+        farmers[msg.sender] = Farmer({
+            farmerAddress: msg.sender,
+            name: _name,
+            location: _location,
+            contactInfo: _contactInfo,
+            isVerified: false,
+            registrationDate: block.timestamp,
+            reputationScore: 100
+        });
+
+        userRoles[msg.sender] = UserRole.FARMER;
+        verifiedFarmers.push(msg.sender);
+
+        emit FarmerRegistered(msg.sender, _name, _location);
+    }
+
+    /**
+     * @dev Verify a farmer (only regulator can do this)
+     */
+    function verifyFarmer(address _farmerAddress) external onlyRegulator {
+        require(farmers[_farmerAddress].farmerAddress != address(0), "Farmer not registered");
+        farmers[_farmerAddress].isVerified = true;
+    }
+
+    /**
+     * @dev Create a new produce batch
+     */
+    function createProduceBatch(
+        ProduceCategory _category,
+        string memory _produceType,
+        uint256 _quantity,
+        string memory _farmLocation,
+        string memory _ipfsHash
+    ) external onlyFarmer verifiedFarmer(msg.sender) whenNotPaused {
+        require(_quantity > 0, "Quantity must be greater than 0");
+        require(bytes(_produceType).length > 0, "Produce type cannot be empty");
+
+        _produceBatchIds.increment();
+        uint256 newBatchId = _produceBatchIds.current();
+
+        produceBatches[newBatchId] = ProduceBatch({
+            batchId: newBatchId,
+            farmerAddress: msg.sender,
+            category: _category,
+            produceType: _produceType,
+            quantity: _quantity,
+            harvestDate: block.timestamp,
+            farmLocation: _farmLocation,
+            grade: QualityGrade.REJECTED,
+            moistureContent: 0,
+            freshnessScore: 0,
+            isInspected: false,
+            inspectedBy: address(0),
+            inspectionDate: 0,
+            ipfsHash: _ipfsHash,
+            isActive: true
+        });
+
+        farmerBatches[msg.sender].push(newBatchId);
+        activeBatches.push(newBatchId);
+
+        emit ProduceBatchCreated(newBatchId, msg.sender, _produceType, _quantity);
+    }
+
+    /**
+     * @dev Conduct quality inspection
+     */
+    function conductQualityInspection(
+        uint256 _batchId,
+        QualityGrade _grade,
+        uint256 _moistureContent,
+        uint256 _freshnessScore,
+        string memory _notes
+    ) external onlyInspector batchExists(_batchId) batchActive(_batchId) whenNotPaused {
+        require(!produceBatches[_batchId].isInspected, "Batch already inspected");
+        require(_freshnessScore >= 1 && _freshnessScore <= 100, "Freshness score must be between 1 and 100");
+        require(_moistureContent <= 100, "Moisture content must be less than or equal to 100");
+
+        _inspectionIds.increment();
+        uint256 newInspectionId = _inspectionIds.current();
+
+        inspections[newInspectionId] = QualityInspection({
+            inspectionId: newInspectionId,
+            batchId: _batchId,
+            inspectorAddress: msg.sender,
+            grade: _grade,
+            moistureContent: _moistureContent,
+            freshnessScore: _freshnessScore,
+            notes: _notes,
+            inspectionDate: block.timestamp,
+            isValid: true
+        });
+
+        // Update produce batch with inspection results
+        produceBatches[_batchId].grade = _grade;
+        produceBatches[_batchId].moistureContent = _moistureContent;
+        produceBatches[_batchId].freshnessScore = _freshnessScore;
+        produceBatches[_batchId].isInspected = true;
+        produceBatches[_batchId].inspectedBy = msg.sender;
+        produceBatches[_batchId].inspectionDate = block.timestamp;
+
+        inspectorInspections[msg.sender].push(newInspectionId);
+
+        emit QualityInspectionCompleted(newInspectionId, _batchId, _grade);
+    }
+
+    /**
+     * @dev Update market price
+     */
+    function updateMarketPrice(
+        ProduceCategory _category,
+        string memory _produceType,
+        QualityGrade _grade,
+        uint256 _pricePerKg
+    ) external onlyRegulator whenNotPaused {
+        require(_pricePerKg > 0, "Price must be greater than 0");
+        require(bytes(_produceType).length > 0, "Produce type cannot be empty");
+
+        marketPrices[_category][_produceType][_grade] = MarketPrice({
+            category: _category,
+            produceType: _produceType,
+            grade: _grade,
+            pricePerKg: _pricePerKg,
+            lastUpdated: block.timestamp,
+            updatedBy: msg.sender
+        });
+
+        emit MarketPriceUpdated(_category, _produceType, _grade, _pricePerKg);
+    }
+
+    /**
+     * @dev Create a transaction
+     */
+    function createTransaction(
+        uint256 _batchId,
+        address _buyer,
+        uint256 _quantity,
+        uint256 _pricePerKg
+    ) external onlyBuyer batchExists(_batchId) batchActive(_batchId) whenNotPaused nonReentrant {
+        require(_quantity > 0 && _quantity <= produceBatches[_batchId].quantity, "Invalid quantity");
+        require(produceBatches[_batchId].isInspected, "Batch must be inspected before transaction");
+        require(_buyer != address(0), "Invalid buyer address");
+
+        uint256 totalPrice = _quantity * _pricePerKg;
+
+        _transactionIds.increment();
+        uint256 newTransactionId = _transactionIds.current();
+
+        transactions[newTransactionId] = Transaction({
+            transactionId: newTransactionId,
+            batchId: _batchId,
+            seller: produceBatches[_batchId].farmerAddress,
+            buyer: _buyer,
+            quantity: _quantity,
+            pricePerKg: _pricePerKg,
+            totalPrice: totalPrice,
+            transactionDate: block.timestamp,
+            isCompleted: false,
+            transactionHash: ""
+        });
+
+        buyerTransactions[_buyer].push(newTransactionId);
+    }
+
+    /**
+     * @dev Complete transaction (after payment confirmation)
+     */
+    function completeTransaction(uint256 _transactionId, string memory _transactionHash) 
+        external 
+        batchExists(transactions[_transactionId].batchId) 
+        whenNotPaused 
+    {
+        require(!transactions[_transactionId].isCompleted, "Transaction already completed");
+        require(transactions[_transactionId].buyer == msg.sender || 
+                transactions[_transactionId].seller == msg.sender, 
+                "Only buyer or seller can complete transaction");
+
+        transactions[_transactionId].isCompleted = true;
+        transactions[_transactionId].transactionHash = _transactionHash;
+
+        // Update batch quantity
+        uint256 batchId = transactions[_transactionId].batchId;
+        produceBatches[batchId].quantity -= transactions[_transactionId].quantity;
+
+        // Deactivate batch if quantity is zero
+        if (produceBatches[batchId].quantity == 0) {
+            produceBatches[batchId].isActive = false;
+            emit BatchStatusChanged(batchId, false);
+        }
+
+        emit TransactionCompleted(_transactionId, batchId, transactions[_transactionId].buyer, transactions[_transactionId].totalPrice);
+    }
+
+    /**
+     * @dev Get market price for specific produce
+     */
+    function getMarketPrice(
+        ProduceCategory _category,
+        string memory _produceType,
+        QualityGrade _grade
+    ) external view returns (uint256 pricePerKg, uint256 lastUpdated) {
+        MarketPrice memory price = marketPrices[_category][_produceType][_grade];
+        return (price.pricePerKg, price.lastUpdated);
+    }
+
+    /**
+     * @dev Get farmer's batches
+     */
+    function getFarmerBatches(address _farmerAddress) external view returns (uint256[] memory) {
+        return farmerBatches[_farmerAddress];
+    }
+
+    /**
+     * @dev Get active batches
+     */
+    function getActiveBatches() external view returns (uint256[] memory) {
+        return activeBatches;
+    }
+
+    /**
+     * @dev Get verified farmers
+     */
+    function getVerifiedFarmers() external view returns (address[] memory) {
+        return verifiedFarmers;
+    }
+
+    /**
+     * @dev Add user role (only owner)
+     */
+    function addUserRole(address _userAddress, UserRole _role) external onlyOwner {
+        userRoles[_userAddress] = _role;
+    }
+
+    /**
+     * @dev Pause contract (only owner)
+     */
+    function pause() external onlyOwner {
+        _pause();
+    }
+
+    /**
+     * @dev Unpause contract (only owner)
+     */
+    function unpause() external onlyOwner {
+        _unpause();
+    }
+
+    /**
+     * @dev Get batch details
+     */
+    function getBatchDetails(uint256 _batchId) 
+        external 
+        view 
+        returns (
+            address farmerAddress,
+            ProduceCategory category,
+            string memory produceType,
+            uint256 quantity,
+            uint256 harvestDate,
+            string memory farmLocation,
+            QualityGrade grade,
+            uint256 moistureContent,
+            uint256 freshnessScore,
+            bool isInspected,
+            address inspectedBy,
+            uint256 inspectionDate,
+            string memory ipfsHash,
+            bool isActive
+        ) 
+    {
+        ProduceBatch storage batch = produceBatches[_batchId];
+        return (
+            batch.farmerAddress,
+            batch.category,
+            batch.produceType,
+            batch.quantity,
+            batch.harvestDate,
+            batch.farmLocation,
+            batch.grade,
+            batch.moistureContent,
+            batch.freshnessScore,
+            batch.isInspected,
+            batch.inspectedBy,
+            batch.inspectionDate,
+            batch.ipfsHash,
+            batch.isActive
+        );
+    }
+
+    /**
+     * @dev Get transaction details
+     */
+    function getTransactionDetails(uint256 _transactionId) 
+        external 
+        view 
+        returns (
+            uint256 batchId,
+            address seller,
+            address buyer,
+            uint256 quantity,
+            uint256 pricePerKg,
+            uint256 totalPrice,
+            uint256 transactionDate,
+            bool isCompleted,
+            string memory transactionHash
+        ) 
+    {
+        Transaction memory transaction = transactions[_transactionId];
+        return (
+            transaction.batchId,
+            transaction.seller,
+            transaction.buyer,
+            transaction.quantity,
+            transaction.pricePerKg,
+            transaction.totalPrice,
+            transaction.transactionDate,
+            transaction.isCompleted,
+            transaction.transactionHash
+        );
+    }
+}
