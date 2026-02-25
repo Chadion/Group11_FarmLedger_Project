@@ -336,3 +336,7 @@ For support and inquiries:
 ---
 
 **FarmLedger** - Transforming Tanzanian agriculture through blockchain technology 🌱
+=======
+# Group11_FarmLedger_Project
+Block Chain Project
+>>>>>>> c424674b959038cf0abbb50473969d58d0f6ce82
